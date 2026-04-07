@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aesthetic Generator</title>
+    <meta
+      name="description"
+      content="Generate curated color palettes and font pairings with practical live previews and saved favorites."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Domine:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-area">
+          <p class="eyebrow">Portfolio Project</p>
+          <h1>Aesthetic Generator</h1>
+          <p class="subtext">
+            Curated palettes, font pairings, and practical previews for founders,
+            creators, marketers, and beginner designers who need fast direction.
+          </p>
+        </div>
+
+        <div class="header-right">
+          <div class="utility-row">
+            <button id="shortcutsToggleBtn" class="utility-btn mobile-only" type="button">
+              Shortcuts
+            </button>
+
+            <div id="shortcutsBar" class="shortcuts-bar">
+              <span>G = Generate</span>
+              <span>S = Save</span>
+              <span>C = Copy Palette</span>
+              <span>F = Copy Fonts</span>
+              <span>T = Toggle Theme</span>
+            </div>
+
+            <button id="themeToggleBtn" class="utility-btn" type="button">
+              Light Mode
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="generateBtn" class="btn btn-primary" type="button">
+              Generate New Direction
+            </button>
+            <button id="saveBtn" class="btn btn-secondary" type="button">
+              Save Favorite
+            </button>
+            <button id="copyPaletteBtn" class="btn btn-secondary" type="button">
+              Copy Palette
+            </button>
+            <button id="copyFontsBtn" class="btn btn-secondary" type="button">
+              Copy Fonts
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout-grid">
+        <section class="panel generator-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Current Direction</p>
+              <h2 id="directionName">Loading aesthetic...</h2>
+            </div>
+            <span id="statusBadge" class="status-badge">Ready</span>
+          </div>
+
+          <div class="controls-card">
+            <div class="card-title-row">
+              <h3>Influence the output</h3>
+              <span class="mini-label">Optional tweaks</span>
+            </div>
+
+            <div class="controls-grid">
+              <label class="control-field">
+                <span>Main Accent Color</span>
+                <input id="accentPicker" type="color" value="#5B5CF0" />
+              </label>
+
+              <label class="control-field">
+                <span>Accent Saturation</span>
+                <input id="saturationSlider" type="range" min="55" max="100" value="82" />
+                <strong id="saturationValue">82%</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-card">
+              <div class="card-title-row">
+                <h3>Color Palette</h3>
+                <span class="mini-label">Click swatches to copy</span>
+              </div>
+              <div id="paletteGrid" class="palette-grid"></div>
+            </article>
+
+            <article class="info-card">
+              <div class="card-title-row">
+                <h3>Typography</h3>
+                <span class="mini-label">Click font chips to copy</span>
+              </div>
+
+              <div class="font-pairings">
+                <button id="headingFontBtn" class="font-chip font-chip-large" type="button">
+                  Heading: --
+                </button>
+                <button id="bodyFontBtn" class="font-chip" type="button">
+                  Body: --
+                </button>
+              </div>
+
+              <div class="font-preview-box">
+                <p class="font-preview-label">Quick type preview</p>
+                <h4 id="typePreviewHeading">Design with confidence.</h4>
+                <p id="typePreviewBody">
+                  A strong visual direction should feel intentional, usable, and
+                  instantly credible.
+                </p>
+                <button id="typePreviewButton" class="inline-preview-btn" type="button">
+                  Preview Action
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Practical Preview</p>
+              <h2>See the colors together</h2>
+            </div>
+          </div>
+
+          <div id="previewStage" class="preview-stage">
+            <section id="heroPreview" class="hero-preview preview-card">
+              <div class="hero-preview-copy">
+                <span class="preview-tag">New visual direction</span>
+                <h3 id="previewHeroTitle">Launch something that looks premium.</h3>
+                <p id="previewHeroText">
+                  Use curated color and typography combinations to move from vague
+                  taste to clear direction in seconds.
+                </p>
+
+                <div class="hero-preview-actions">
+                  <button id="previewPrimaryBtn" class="preview-btn preview-btn-primary" type="button">
+                    Start Project
+                  </button>
+                  <button id="previewSecondaryBtn" class="preview-btn preview-btn-secondary" type="button">
+                    View Style
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-preview-card">
+                <p class="mini-overline">Brand card</p>
+                <h4 id="brandCardTitle">Studio Nova</h4>
+                <p id="brandCardText">
+                  Editorial polish with modern usability for bold digital products.
+                </p>
+                <div class="brand-metrics">
+                  <div>
+                    <span>Primary Text</span>
+                    <strong id="metricPrimary">#000000</strong>
+                  </div>
+                  <div>
+                    <span>Accent</span>
+                    <strong id="metricAccent">#000000</strong>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="practicalPreview" class="practical-preview preview-card">
+              <div class="mini-site-window">
+                <div class="mini-window-top">
+                  <span></span><span></span><span></span>
+                </div>
+
+                <div class="mini-site-body">
+                  <div class="mini-site-left">
+                    <p class="mini-overline">Landing page example</p>
+                    <h3 id="practicalTitle">A clearer visual direction for your next page.</h3>
+                    <p id="practicalText">
+                      This preview shows heading type, body type, surface colors,
+                      text contrast, accent usage, button treatment, and card styling.
+                    </p>
+
+                    <div class="mini-site-actions">
+                      <button id="miniPrimaryBtn" class="preview-btn preview-btn-primary" type="button">
+                        Get Started
+                      </button>
+                      <button id="miniSecondaryBtn" class="preview-btn preview-btn-secondary" type="button">
+                        Learn More
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="sampleCard" class="sample-card">
+                    <p class="sample-card-label">Feature card</p>
+                    <h4 id="sampleCardTitle">Useful, not just pretty</h4>
+                    <p id="sampleCardText">
+                      Great color direction should help you decide faster, present
+                      better, and avoid random design choices.
+                    </p>
+                    <div class="sample-stat-row">
+                      <div class="sample-stat">
+                        <span>Palette</span>
+                        <strong>4 colors</strong>
+                      </div>
+                      <div class="sample-stat">
+                        <span>Fonts</span>
+                        <strong>2 styles</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="promoPreview" class="promo-preview preview-card">
+              <div>
+                <p class="mini-overline">Promo panel</p>
+                <h3 id="promoTitle">Make your next launch feel designed.</h3>
+              </div>
+              <a href="#" id="promoLink" class="promo-link">Explore direction</a>
+            </section>
+          </div>
+        </section>
+
+        <aside class="panel favorites-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Favorites</p>
+              <h2>Saved combinations</h2>
+            </div>
+            <span id="favoritesCount" class="mini-label">0 saved</span>
+          </div>
+
+          <div id="favoritesEmpty" class="favorites-empty">
+            <p>No saved favorites yet.</p>
+            <span>Generate a look you like and save it here.</span>
+          </div>
+
+          <div id="favoritesList" class="favorites-list"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
